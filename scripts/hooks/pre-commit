@@ -1,0 +1,20 @@
+#!/bin/sh
+# 提交前跑一次个人信息 / 密钥检查。
+#
+# 安装：把本文件复制为 .git/hooks/pre-commit（.git/ 里的东西不会被提交），例如在仓库根目录执行
+#   cp scripts/hooks/pre-commit .git/hooks/pre-commit
+#
+# 私人清单（可选）：在 .git/leak-markers.txt 里一行写一个词——你自己的账号名、学校、
+# 项目名、城市……命中就拒绝提交。清单只留在本机。想更严格（本机路径、仓库链接也拦），
+# 在下面加上 --strict。
+
+command -v python >/dev/null 2>&1 && PY=python || PY="py -3"
+[ -f scripts/leak_check.py ] || exit 0        # 不是这个仓库的布局：不拦
+
+MARK=""
+[ -f .git/leak-markers.txt ] && MARK="--markers .git/leak-markers.txt"
+
+$PY scripts/leak_check.py $MARK
+status=$?
+[ $status -eq 1 ] && echo "提交被拦下：上面列出的内容里有个人信息或密钥。改掉再提交；确认无害的可以加进放行清单。"
+exit $status

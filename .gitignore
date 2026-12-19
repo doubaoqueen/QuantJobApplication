@@ -1,0 +1,35 @@
+# 白名单式忽略规则：根目录下的所有内容默认都不进 git，
+# 只有下面用 "!/" 明确放行的公开内容才会被跟踪。
+# 这样新增的个人文件（workspace/、临时笔记、数据库……）默认就是安全的，
+# 想发布什么必须显式加一行放行。
+
+/*
+
+# ---- 公开内容（放行）----
+!/.gitignore
+!/.gitattributes
+!/SKILL.md
+!/README.md
+!/LICENSE
+!/references/
+!/scripts/
+!/assets/
+
+# ---- 个人工作区：简历、画像、题库、数据库，永不提交 ----
+/workspace/
+
+# ---- 工具运行产物与本地环境，放在哪一层都忽略 ----
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+*.log
+secrets.json
+inbox/
+hermes-browser/
+cards.json
+decks.json
+reports/
+.env
+.github/

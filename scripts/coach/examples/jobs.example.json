@@ -1,0 +1,47 @@
+[
+  {
+    "title": "数据开发工程师",
+    "company": "某金融科技公司",
+    "city": "城市A",
+    "salary": "6-9K",
+    "education_req": "大专及以上",
+    "experience_req": "1-3年",
+    "skills": ["SQL", "Hive", "Spark", "数据仓库"],
+    "company_type": "自有产品",
+    "size": "100-499人",
+    "jd_text": "负责数仓分层建设与ETL开发，要求熟悉SQL与Hive。",
+    "url": "https://www.zhipin.com/job_detail/example001.html",
+    "job_id": "example001",
+    "source_site": "boss"
+  },
+  {
+    "title": "Java后端开发（外包驻场）",
+    "company": "某某信息技术有限公司",
+    "city": "城市A",
+    "salary": "5-7K",
+    "education_req": "本科及以上",
+    "experience_req": "经验不限",
+    "skills": ["Java", "Spring Boot", "MySQL"],
+    "company_type": "人力派遣",
+    "size": "1000人以上",
+    "jd_text": "驻场客户现场开发，要求统招本科。",
+    "url": "https://www.zhipin.com/job_detail/example002.html",
+    "job_id": "example002",
+    "source_site": "boss"
+  },
+  {
+    "title": "测试开发工程师",
+    "company": "某某网络科技有限公司",
+    "city": "城市B",
+    "salary": "7-10K",
+    "education_req": "学历不限",
+    "experience_req": "1年以内",
+    "skills": ["Java", "Python", "pytest", "自动化测试"],
+    "company_type": "自有产品",
+    "size": "20-99人",
+    "jd_text": "负责接口自动化与持续集成。",
+    "url": "https://www.zhipin.com/job_detail/example003.html",
+    "job_id": "example003",
+    "source_site": "boss"
+  }
+]

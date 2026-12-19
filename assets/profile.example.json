@@ -1,0 +1,89 @@
+{
+  "_doc": "个人情况。复制到工作区并改名为 profile.json，按自己的情况填写。所有需要「按自身情况」做判断的命令（岗位打分、打招呼话术、JD 分析）都读这个文件，改了就生效，不用重建库。profile.json 属于个人资料，永远不要提交。下面是一份虚构的示例值，带 _ 前缀的键是说明文字，程序不读。",
+
+  "education": {
+    "current": "统招本科，已毕业",
+    "bachelor": "已有毕业证和学位证",
+    "hard_filters": [
+      "硕士",
+      "博士",
+      "研究生",
+      "985",
+      "211"
+    ],
+    "_hard_filters_doc": "JD 的学历要求里出现这些词 = 直接红灯。按自己的真实学历写：只列自己达不到的要求；已经满足的要求（比如本科毕业的人遇到「本科及以上」）不要写进去。"
+  },
+
+  "location": {
+    "current_city": "你现居的城市",
+    "relocate": false,
+    "_doc": "relocate=true 表示接受异地：打分时不按城市过滤，只把本地当加分项。"
+  },
+
+  "lines": {
+    "A": {
+      "name": "数据开发 / 数据工程",
+      "weight": 0.7,
+      "anchor_project": "你的主打项目名",
+      "pitch": "一句话证据：我做过什么、有什么可验证的结果（打招呼时用）",
+      "link": "作品链接（可选，没有就留空）",
+      "_doc": "weight 决定两条线的打分权重；anchor_project 用来把项目答辩题库归到这条线；pitch / link 是 coach greet 的话术素材。可选键：pitch_tech / link_tech（找技术负责人）、pitch_hr / link_hr（找 HR）、pitch_test / link_test（测试岗）各自的另一版证据句和链接，不写就用通用的 pitch / link。keywords 是判断岗位属于哪条线的关键词，不写则用内置的「数据 / Python」和「Java / 测试」两套默认词。"
+    },
+    "B": {
+      "name": "Java 后端 / 测试开发",
+      "weight": 0.3,
+      "anchor_project": "你的备线项目名",
+      "pitch": "备线的一句话证据",
+      "link": ""
+    },
+    "_doc": "只需要一条线时，把 B 整段删掉即可。"
+  },
+
+  "salary_floor": 8000,
+  "salary_acceptable": 7000,
+  "_salary_doc": "单位：元/月。起薪低于 floor = 黄灯；薪资上限低于 acceptable = 红灯。",
+
+  "hours_per_week": null,
+  "_hours_doc": "每周能投入求职准备的小时数。null = 未设定：coach.py profile 按 15 小时显示；排计划（plan-steady.md / plan-fast.md）时按 15 小时假设并标注。",
+
+  "interview_date": null,
+  "_interview_doc": "拿到面试通知后填 'YYYY-MM-DD'，排计划时切冲刺模式；面试完改回 null。邮件指令「面试 2027-01-15」会自动写进这里。",
+
+  "experience_years": 2,
+  "_experience_doc": "正式工作经验的年数（没有就写 0）。岗位打分用它判断「要求 N 年经验」是否达标。",
+
+  "skills": [
+    "SQL",
+    "Python",
+    "MySQL"
+  ],
+  "_skills_doc": "自己确实掌握的技能。JD 分析用它算技能缺口；打招呼时只会提到这里列过的 JD 技能——没做过的不要写。",
+
+  "intake": {
+    "work_status": "在职，想换工作",
+    "weekly_hours": 10,
+    "runway_months": 6,
+    "earliest_start": "一个月内",
+    "must_start_by": "2027-03 之前",
+    "target_roles": [
+      "数据开发",
+      "Python 后端"
+    ],
+    "avoid": [
+      "常年出差"
+    ],
+    "links": [
+      "作品或主页链接"
+    ],
+    "constraints": "只接受远程或本地岗位",
+    "notes": "其他想记录的情况（可留空）",
+    "_doc": "访谈记录，主要给 agent 读，方便后续阶段按你的处境调整；不填也不影响工具运行。runway_months = 现金流还能撑几个月；earliest_start = 最早几号能到岗（话术里的到岗时间）；must_start_by = 最晚必须入职的时间。后两个和 runway_months 一起决定走快线还是慢线。健康、家庭这类信息只在你主动愿意说时才记录。"
+  },
+
+  "sources": {
+    "vault_path": "",
+    "bank_dir": "",
+    "project_block_keywords": [],
+    "_doc": "可选。vault_path：import-vault 默认读取的个人笔记库目录；bank_dir：除工作区 05_题库/ 之外还想导入的题库目录（可写相对工作区的路径）；project_block_keywords：项目答辩题库的分组标题含某个词时归到哪个能力块（编号见 04_技能图谱，如 A1~E3），写法 [[\"关键词\", \"D3\"]]，排在脚本内置的通用工程词前面匹配。"
+  }
+}

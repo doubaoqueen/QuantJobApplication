@@ -1,0 +1,584 @@
+{
+  "_doc": "技能识别词典：name + aliases 用来在 JD 里数一个技能被提到多少次，category 用来按类别汇总。改这里即可增删技能。「你是否有」那一列不看这个文件，看工作区 profile.json 的 skills。",
+  "skills": [
+    {
+      "name": "Java",
+      "category": "语言",
+      "aliases": [
+        "java"
+      ]
+    },
+    {
+      "name": "Python",
+      "category": "语言",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "name": "Go",
+      "category": "语言",
+      "aliases": [
+        "golang"
+      ]
+    },
+    {
+      "name": "C++",
+      "category": "语言",
+      "aliases": [
+        "cpp"
+      ]
+    },
+    {
+      "name": "C#",
+      "category": "语言",
+      "aliases": [
+        "csharp",
+        ".net"
+      ]
+    },
+    {
+      "name": "Scala",
+      "category": "语言",
+      "aliases": []
+    },
+    {
+      "name": "JavaScript",
+      "category": "语言",
+      "aliases": [
+        "js"
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "category": "语言",
+      "aliases": [
+        "ts"
+      ]
+    },
+    {
+      "name": "Spring",
+      "category": "框架",
+      "aliases": [
+        "spring"
+      ]
+    },
+    {
+      "name": "Spring Boot",
+      "category": "框架",
+      "aliases": [
+        "springboot"
+      ]
+    },
+    {
+      "name": "Spring Cloud",
+      "category": "框架",
+      "aliases": [
+        "springcloud"
+      ]
+    },
+    {
+      "name": "MyBatis",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "Dubbo",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "Kafka",
+      "category": "中间件",
+      "aliases": []
+    },
+    {
+      "name": "RocketMQ",
+      "category": "中间件",
+      "aliases": [
+        "rocketmq"
+      ]
+    },
+    {
+      "name": "RabbitMQ",
+      "category": "中间件",
+      "aliases": []
+    },
+    {
+      "name": "消息队列",
+      "category": "中间件",
+      "aliases": [
+        "mq"
+      ]
+    },
+    {
+      "name": "Netty",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "Flask",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "Django",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "FastAPI",
+      "category": "框架",
+      "aliases": []
+    },
+    {
+      "name": "Vue",
+      "category": "前端",
+      "aliases": [
+        "vue3"
+      ]
+    },
+    {
+      "name": "React",
+      "category": "前端",
+      "aliases": []
+    },
+    {
+      "name": "MySQL",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "数据库",
+      "aliases": [
+        "pgsql"
+      ]
+    },
+    {
+      "name": "Oracle",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "SQL Server",
+      "category": "数据库",
+      "aliases": [
+        "sqlserver"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "category": "数据库",
+      "aliases": [
+        "mongo"
+      ]
+    },
+    {
+      "name": "Redis",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "ClickHouse",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "HBase",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "Elasticsearch",
+      "category": "数据库",
+      "aliases": [
+        "es",
+        "elastic search"
+      ]
+    },
+    {
+      "name": "TiDB",
+      "category": "数据库",
+      "aliases": []
+    },
+    {
+      "name": "Hadoop",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Hive",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Spark",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Flink",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Doris",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "StarRocks",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Airflow",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "DolphinScheduler",
+      "category": "大数据",
+      "aliases": [
+        "海豚调度"
+      ]
+    },
+    {
+      "name": "DataX",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Iceberg",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Hudi",
+      "category": "大数据",
+      "aliases": []
+    },
+    {
+      "name": "Docker",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Kubernetes",
+      "category": "基础设施",
+      "aliases": [
+        "k8s"
+      ]
+    },
+    {
+      "name": "Nginx",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Zookeeper",
+      "category": "基础设施",
+      "aliases": [
+        "zk"
+      ]
+    },
+    {
+      "name": "Nacos",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Sentinel",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Jenkins",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Linux",
+      "category": "基础设施",
+      "aliases": [
+        "unix"
+      ]
+    },
+    {
+      "name": "CI/CD",
+      "category": "基础设施",
+      "aliases": [
+        "持续集成",
+        "cicd"
+      ]
+    },
+    {
+      "name": "Prometheus",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "Grafana",
+      "category": "基础设施",
+      "aliases": []
+    },
+    {
+      "name": "SQL",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "数据仓库",
+      "category": "数据能力",
+      "aliases": [
+        "数仓"
+      ]
+    },
+    {
+      "name": "ETL",
+      "category": "数据能力",
+      "aliases": [
+        "elt"
+      ]
+    },
+    {
+      "name": "数据建模",
+      "category": "数据能力",
+      "aliases": [
+        "维度建模"
+      ]
+    },
+    {
+      "name": "数据治理",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "数据质量",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "OLAP",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "实时计算",
+      "category": "数据能力",
+      "aliases": [
+        "实时数仓"
+      ]
+    },
+    {
+      "name": "数据倾斜",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "埋点",
+      "category": "数据能力",
+      "aliases": []
+    },
+    {
+      "name": "A/B测试",
+      "category": "数据能力",
+      "aliases": [
+        "ab测试",
+        "abtest"
+      ]
+    },
+    {
+      "name": "LLM",
+      "category": "AI",
+      "aliases": [
+        "大模型",
+        "大语言模型"
+      ]
+    },
+    {
+      "name": "RAG",
+      "category": "AI",
+      "aliases": [
+        "检索增强"
+      ]
+    },
+    {
+      "name": "Agent",
+      "category": "AI",
+      "aliases": [
+        "智能体"
+      ]
+    },
+    {
+      "name": "Prompt",
+      "category": "AI",
+      "aliases": [
+        "提示词"
+      ]
+    },
+    {
+      "name": "PyTorch",
+      "category": "AI",
+      "aliases": []
+    },
+    {
+      "name": "TensorFlow",
+      "category": "AI",
+      "aliases": []
+    },
+    {
+      "name": "ONNX",
+      "category": "AI",
+      "aliases": []
+    },
+    {
+      "name": "机器学习",
+      "category": "AI",
+      "aliases": []
+    },
+    {
+      "name": "深度学习",
+      "category": "AI",
+      "aliases": []
+    },
+    {
+      "name": "推荐系统",
+      "category": "AI",
+      "aliases": [
+        "推荐算法"
+      ]
+    },
+    {
+      "name": "微服务",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "分布式",
+      "category": "架构",
+      "aliases": [
+        "分布式系统"
+      ]
+    },
+    {
+      "name": "高并发",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "性能优化",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "稳定性",
+      "category": "架构",
+      "aliases": [
+        "高可用"
+      ]
+    },
+    {
+      "name": "限流",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "熔断",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "降级",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "缓存",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "幂等",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "事务",
+      "category": "架构",
+      "aliases": []
+    },
+    {
+      "name": "JVM",
+      "category": "Java 深层",
+      "aliases": [
+        "jvm调优"
+      ]
+    },
+    {
+      "name": "多线程",
+      "category": "Java 深层",
+      "aliases": [
+        "并发编程"
+      ]
+    },
+    {
+      "name": "GC",
+      "category": "Java 深层",
+      "aliases": [
+        "垃圾回收"
+      ]
+    },
+    {
+      "name": "设计模式",
+      "category": "Java 深层",
+      "aliases": []
+    },
+    {
+      "name": "架构设计",
+      "category": "软技能",
+      "aliases": []
+    },
+    {
+      "name": "团队管理",
+      "category": "软技能",
+      "aliases": []
+    },
+    {
+      "name": "技术选型",
+      "category": "软技能",
+      "aliases": []
+    },
+    {
+      "name": "跨部门协作",
+      "category": "软技能",
+      "aliases": []
+    },
+    {
+      "name": "英语",
+      "category": "软技能",
+      "aliases": []
+    },
+    {
+      "name": "支付",
+      "category": "业务",
+      "aliases": []
+    },
+    {
+      "name": "金融",
+      "category": "业务",
+      "aliases": []
+    },
+    {
+      "name": "电商",
+      "category": "业务",
+      "aliases": []
+    },
+    {
+      "name": "风控",
+      "category": "业务",
+      "aliases": []
+    }
+  ]
+}

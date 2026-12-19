@@ -1,0 +1,8 @@
+# 仓库里统一按 LF 保存文本文件。
+# Python 脚本和 pre-commit 钩子在检出时也保持 LF：Windows 上若被转成 CRLF，
+# 钩子的 #!/bin/sh 会失效（bad interpreter）。
+* text=auto
+*.py text eol=lf
+scripts/hooks/* text eol=lf
+*.png binary
+*.db binary
