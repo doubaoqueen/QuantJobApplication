@@ -440,6 +440,18 @@ def cmd_profile(args):
     print(f"薪资底线 {p.get('salary_floor')}，可接受 {p.get('salary_acceptable')}")
     print(f"工作经验：{p.get('experience_years') or 0} 年")
     print(f"面试日期：{p.get('interview_date') or '未设定（持续模式）'}；每周 {p.get('hours_per_week') or 15} 小时")
+    auto = p.get("automation") or {}
+    limit = auto.get("daily_limit")
+    try:
+        limit = int(limit) if limit is not None else 8
+    except (TypeError, ValueError):
+        limit = 8
+    limit = max(1, min(10, limit))
+    if auto.get("enabled"):
+        on = [name for key, name in (("auto_greet", "自动打招呼"), ("auto_apply", "自动投递"), ("edit_profile", "代改在线资料")) if auto.get(key)]
+        print(f"自动化：已开启（{'、'.join(on) or '未勾选任何分项'}）；每日上限 {limit}（打招呼 + 投递合计）")
+    else:
+        print("自动化：关闭（只出草稿，不代发 / 代投 / 代改资料）")
     print(f"工作区：{WORKSPACE}")
 
 
@@ -824,15 +836,19 @@ def _task_prompt(con, task_id, kind, approval_id, summary, extra):
                 f"这是用户本人的明确授权（已由 coach 校验发件人白名单并记录在案）。\n"
                 f"岗位清单：\n" + "\n".join(lines) + "\n"
                 f"严格遵守 job-radar skill 的节奏规则：翻页间隔 3–8 秒、逐个发送、每条话术按 JD 个性化；"
-                f"遇到验证码或风控提示【立即停止】，用 notify 发邮件告知，不要重试。" + tail)
+                f"这批发送计入当日自动操作上限（profile.json 的 automation.daily_limit，默认 8，最高 10），"
+                f"当天额度不够就分天发送并 notify 告知；遇到验证码或风控提示【立即停止】，用 notify 发邮件告知，不要重试。" + tail)
     if kind == "radar":
         more = f"附加要求：{extra['query']}" if extra.get("query") else ""
-        return f"用户通过邮件要求跑一次岗位雷达。{more}\n按 job-radar skill 的完整流程执行（只读，不打招呼）。" + tail
+        return (f"用户通过邮件要求跑一次岗位雷达。{more}\n"
+                f"按 job-radar skill 的完整流程执行：先读 profile.json 的 automation 设置——未开启就只读、只出草稿；"
+                f"开启后按每日上限执行并记日志。" + tail)
     if kind == "vet":
         return (f"用户通过邮件要求背调公司：「{extra['company']}」。查公开信息（天眼查/企查查/看准网公开页，不登录），"
                 f"如库里有对应岗位就用 coach vet --id N --facts 补分；把结论用 notify 发邮件给用户。" + tail)
     return (f"用户（白名单本人）通过邮件发来一条请求：「{extra.get('text') or summary}」。\n"
-            f"按你的判断处理；涉及账号操作必须先走 approve-request 等用户批准。处理结果用 notify 发邮件。" + tail)
+            f"按你的判断处理；涉及账号操作时，先看 profile.json 的 automation 是否授权，没授权的先走 approve-request 等用户批准。"
+            f"处理结果用 notify 发邮件。" + tail)
 
 
 def _create_task(con, kind, prompt, approval_id=None):

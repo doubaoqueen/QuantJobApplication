@@ -59,6 +59,15 @@
   ],
   "_skills_doc": "自己确实掌握的技能。JD 分析用它算技能缺口；打招呼时只会提到这里列过的 JD 技能——没做过的不要写。",
 
+  "automation": {
+    "enabled": false,
+    "auto_greet": false,
+    "auto_apply": false,
+    "edit_profile": false,
+    "daily_limit": 8,
+    "_doc": "是否授权能操作浏览器的 AI 助手直接操作你的招聘账号。默认全部关闭：只出草稿，发送 / 投递 / 改资料都由你自己来。enabled 是总开关；打开后可分别允许 auto_greet（自动向绿灯岗位发打招呼）、auto_apply（自动投递简历）、edit_profile（代改在线简历和平台资料——只改措辞、排序和格式，不改事实）。daily_limit 是每天自动打招呼 + 自动投递的合计上限，默认 8，最高 10。"
+  },
+
   "intake": {
     "work_status": "在职，想换工作",
     "weekly_hours": 10,

@@ -34,4 +34,5 @@ Run this on its schedule. Do it even if the user is not around; it is cheap when
 
 - Approve or reject an approval yourself. Approvals come only from whitelisted email.
 - Execute a task whose prompt does not say the user approved it when it involves sending
-  greetings, applying, or changing the account.
+  greetings, applying, or changing the account — unless the user turned that action on in
+  `profile.json` → `automation` (then respect its switches and `daily_limit`).

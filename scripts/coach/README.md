@@ -10,7 +10,7 @@
 | 模块 | 做什么 | 状态 |
 |---|---|---|
 | P0 | 数据层：题库 + 掌握度 + 个人情况 | 可用 |
-| P1a | 岗位雷达：agent 只读招聘站 → `add-jobs` → `vet` 打分 → `shortlist` / `greet` | 可用（打分是纯规则，有离线测试） |
+| P1a | 岗位雷达：agent 读招聘站 → `add-jobs` → `vet` 打分 → `shortlist` / `greet`；用户开启 automation 后可按每日上限自动打招呼 / 投递 | 可用（打分是纯规则，有离线测试） |
 | P1b | 邮件推送：`mail-daily` 每日简报 | 可用（需自己配邮箱授权码） |
 | P1c | 邮件遥控 + 审批闭环：`approve-request` → 你回邮件 → `mail-poll` → `tasks` → agent 执行 | 可用 |
 | P2 | 摸底 + 训练网页（替代 drill，手机可用） | 待做 |
@@ -88,6 +88,7 @@ python coach.py mail-send --subject 主题   # 给自己发任意一封邮件
 | `interview_date` | 填日期后，排计划按冲刺模式（见技能 `references/plan-steady.md`）；邮件指令「面试 2027-01-15」也会写这里 |
 | `skills` | 自己掌握的技能；打招呼时只会提到这里列过的 JD 技能 |
 | `sources.project_block_keywords` | 项目答辩题库分组标题的关键词 → 能力块编号，形如 `[["库存", "D3"]]`；排在代码内置的通用工程词前面匹配 |
+| `automation` | 是否授权能操作浏览器的 agent 直接操作招聘账号（默认全关）；键见下面「自动化」一节 |
 
 字段说明和示例见 `assets/profile.example.json`。
 
@@ -131,10 +132,10 @@ python install_hermes_skills.py                      # 默认位置： %LOCALAPP
 python install_hermes_skills.py --dest <目录> --print  # 先看看会装成什么样
 ```
 
-装好后在 Hermes 里说「跑一次岗位雷达」。skill 里写死了边界：**只读、人类节奏（翻页间隔 3–8 秒，每次最多 4 个查询、每个 2 页）、遇到验证码就停、永不自动打招呼或投递。**
+装好后在 Hermes 里说「跑一次岗位雷达」。默认只读、只出草稿；用户在 `profile.json` 的 `automation` 里打开后，可按每日上限自动打招呼 / 投递 / 改在线资料。节奏规则：翻页间隔 3–8 秒，每次最多 4 个查询、每个 2 页；遇到验证码就停并 notify。
 `coach-inbox` 是定时任务用的：每 10 分钟收一次指令邮箱、领取并执行已批准的任务。不用 Hermes 的定时任务也可以，下面「邮件通道」一节有 Windows 计划任务的写法，两种二选一。
 
-### 在已登录的浏览器里只读招聘站
+### 在已登录的浏览器里操作招聘站（默认只读）
 
 招聘站对自动化很敏感，踩过的坑：
 
@@ -154,6 +155,22 @@ python install_hermes_skills.py --dest <目录> --print  # 先看看会装成什
 - 在 Hermes 的 `config.yaml` 的 `browser:` 下加 `cdp_url: "http://127.0.0.1:9222"`（不跑雷达时删掉即可）；
 - 提示词里写死：只用附着已有浏览器的工具，禁止新开浏览器 / 新标签 / 地址栏导航 / 刷新；每步之间 `sleep 10-15`；最多 1 页、≤5 个岗位；遇验证码立即停并 `notify`；不允许编造字段；
 - 已知限制：搜索和列表卡读取正常；用脚本点击卡片进入详情页可能被前端拦截，需要手动点一次。
+
+### 自动化：让 agent 代你投递（默认关闭）
+
+默认所有自动化关闭：agent 只读招聘站、出草稿，发送 / 投递 / 改资料由你自己来。要让它代做，在 `profile.json` 里加 `automation`（示例见 `assets/profile.example.json`）：
+
+| 键 | 默认 | 作用 |
+|---|---|---|
+| `automation.enabled` | `false` | 总开关 |
+| `automation.auto_greet` | `false` | 自动向绿灯岗位发开场招呼 |
+| `automation.auto_apply` | `false` | 自动投递（投简历 / 立即沟通并发送） |
+| `automation.edit_profile` | `false` | 代改在线简历 / 平台资料（只改措辞、排序、格式，不改事实） |
+| `automation.daily_limit` | `8` | 每天自动打招呼 + 自动投递的合计上限，最高 10 |
+
+- 每笔自动操作由 agent 记进 `workspace/coach/automation-log.md`（日期、公司、岗位、动作、发送内容）。
+- `coach.py profile` 会显示当前自动化状态和上限。
+- 没开自动化、又想让它代做时，仍走邮件审批：`approve-request` → 你回「批准」→ `tasks` 执行；审批的发送量也计入当日上限。
 
 ## 邮件通道（推送 + 遥控 + 审批）
 

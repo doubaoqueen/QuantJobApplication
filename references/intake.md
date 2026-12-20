@@ -147,6 +147,7 @@
 | `interview_date` | `YYYY-MM-DD` 或 `null` | 有面试就填日期，排计划按冲刺模式（`plan-steady.md`）；面完改回 `null` | 计划阶段；邮件指令会直接改写这个键 |
 | `experience_years` | 数字，默认 0 | 正式工作经验年数（全职、有合同；实习和个人项目不算）。转行的填与目标岗位相关的年数，总工龄写进 `intake.notes` | vet 的经验要求判断、投递名单 |
 | `skills` | 字符串数组 | 自己确实掌握的技能，用 JD 原文的叫法，一项一个；不写「熟练」「精通」这类程度词，没做过的不要写 | JD 分析 jobintel（算缺口）、话术 greet（JD 技能只有出现在这里才会被提到）、技能图谱、题库 |
+| `automation` | 对象，可省 | 是否授权能操作浏览器的 agent 直接操作招聘账号，默认全关（只出草稿）；键见下表 | 岗位雷达、投递名单、简历（在线简历代改） |
 | `intake` | 对象，全部可省 | 访谈原话的落脚点，见下表；不填不影响工具运行 | 各阶段里需要「按人判断」的地方 |
 | `sources.vault_path` | 字符串，可省 | 个人面试笔记库目录；`coach.py import-vault` 默认读它，没填就用 `--path` 指定 | `coach.py import-vault` |
 | `sources.bank_dir` | 字符串，可省 | 工作区 `05_题库/` 之外还想导入的题库目录（绝对路径，或相对工作区的路径） | `coach.py import-bank`、`drill/build_decks.py` |
@@ -164,6 +165,16 @@
 | `links` | 字符串数组 | 作品、账号、主页链接，一个平台一条 |
 | `constraints` | 字符串 | 沟通偏好、要避开的工作形态；健康家庭类只记用户主动说的 |
 | `notes` | 字符串 | 其他：跳过的问题、待确认、默认值说明 |
+
+| `automation` 下的键 | 默认 | 作用 |
+|---|---|---|
+| `enabled` | `false` | 总开关。关闭时只出草稿，发送 / 投递 / 改资料都由用户自己来 |
+| `auto_greet` | `false` | 允许 agent 自动向绿灯岗位发开场招呼 |
+| `auto_apply` | `false` | 允许 agent 自动投递（投简历 / 立即沟通并发送） |
+| `edit_profile` | `false` | 允许 agent 代改在线简历和平台资料（只改措辞、排序、格式，不改事实） |
+| `daily_limit` | `8` | 每天自动打招呼 + 自动投递的合计上限，最高 10 |
+
+`automation` 只能由用户自己填；访谈里如果用户主动问起，就说明白默认关闭、打开后的每日上限和日志（`coach/automation-log.md`），不要替用户打开。
 
 ### 示例（值全是虚构的，逐项替换）
 
@@ -219,6 +230,13 @@
     "vault_path": "",
     "bank_dir": "",
     "project_block_keywords": []
+  },
+  "automation": {
+    "enabled": false,
+    "auto_greet": false,
+    "auto_apply": false,
+    "edit_profile": false,
+    "daily_limit": 8
   }
 }
 ```
@@ -246,3 +264,4 @@
 - [ ] `coach.py profile` 跑过，输出和用户确认的一致
 - [ ] 健康、家庭类信息只出现在 `intake.constraints` / `notes`，且是用户主动说的；没有密码、密钥、身份证号
 - [ ] 已向用户回显：填了什么、哪些是默认值、下一步做什么
+- [ ] `automation` 开关是用户自己决定的（默认关闭）；没有替用户打开，也没有把每日上限写到 10 以上
